@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم قسم المبيعات - فيلالي للتجارة</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>لوحة تحكم قسم المبيعات</h1>
+            </div>
+            <div class="header-controls">
+                <div class="year-filter">
+                    <select id="yearSelect">
+                        <option value="2020">2020</option>
+                        <option value="2021">2021</option>
+                        <option value="2022">2022</option>
+                        <option value="2023" selected>2023</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </div>
+                <div class="date-filter">
+                    <select id="periodSelect">
+                        <option value="weekly">أسبوعي</option>
+                        <option value="monthly" selected>شهري</option>
+                        <option value="quarterly">ربع سنوي</option>
+                        <option value="yearly">سنوي</option>
+                    </select>
+                </div>
+                <div class="notifications">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </button>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E" alt="User">
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">مدير المبيعات</span>
+                        <span class="user-role">عبد الرحمان الفائز</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <h2>شركة فيلالي للتجارة</h2>
+                <p>قسم المبيعات</p>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#"><i class="fas fa-chart-line"></i> لوحة التحكم</a></li>
+                <li><a href="#"><i class="fas fa-chart-bar"></i> تحليلات المبيعات</a></li>
+                <li><a href="#"><i class="fas fa-users"></i> العملاء</a></li>
+                <li><a href="#"><i class="fas fa-box"></i> المنتجات</a></li>
+                <li><a href="#"><i class="fas fa-money-bill-wave"></i> الإيرادات</a></li>
+                <li><a href="#"><i class="fas fa-bullseye"></i> الأهداف</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> التقارير</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="team-performance">
+                    <h4>أداء الفريق</h4>
+                    <div class="performance-bar">
+                        <div class="progress" style="width: 78%"></div>
+                    </div>
+                    <span>78% من الهدف</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Revenue Breakdown Section -->
+            <div class="revenue-breakdown-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-money-bill-wave"></i> تفصيل الإيرادات</h2>
+                    <span class="total-revenue-value" id="totalRevenueValue">0 د.ج</span>
+                </div>
+                <div class="revenue-content">
+                    <div class="revenue-chart">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    <div class="revenue-details">
+                        <div class="revenue-categories">
+                            <h4>تفصيل الإيرادات حسب المصدر</h4>
+                            <div class="categories-list">
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <span class="category-name">مبيعات المنتجات</span>
+                                        <span class="category-amount" id="productRevenue">0 د.ج</span>
+                                    </div>
+                                    <div class="category-percentage">
+                                        <span id="productPercentage">0%</span>
+                                    </div>
+                                    <div class="revenue-bar">
+                                        <div class="revenue-fill product" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <span class="category-name">الخدمات والاستشارات</span>
+                                        <span class="category-amount" id="serviceRevenue">0 د.ج</span>
+                                    </div>
+                                    <div class="category-percentage">
+                                        <span id="servicePercentage">0%</span>
+                                    </div>
+                                    <div class="revenue-bar">
+                                        <div class="revenue-fill service" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <span class="category-name">الصيانة والدعم</span>
+                                        <span class="category-amount" id="maintenanceRevenue">0 د.ج</span>
+                                    </div>
+                                    <div class="category-percentage">
+                                        <span id="maintenancePercentage">0%</span>
+                                    </div>
+                                    <div class="revenue-bar">
+                                        <div class="revenue-fill maintenance" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="category-item">
+                                    <div class="category-info">
+                                        <span class="category-name">العقود السنوية</span>
+                                        <span class="category-amount" id="contractRevenue">0 د.ج</span>
+                                    </div>
+                                    <div class="category-percentage">
+                                        <span id="contractPercentage">0%</span>
+                                    </div>
+                                    <div class="revenue-bar">
+                                        <div class="revenue-fill contract" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="revenue-stats">
+                            <div class="revenue-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="avgMonthlyRevenue">0 د.ج</div>
+                                    <div class="stat-label">متوسط الإيراد الشهري</div>
+                                </div>
+                            </div>
+                            <div class="revenue-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="highestRevenueMonth">-</div>
+                                    <div class="stat-label">أعلى شهر في الإيرادات</div>
+                                </div>
+                            </div>
+                            <div class="revenue-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-target"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="revenueTargetAchievement">0%</div>
+                                    <div class="stat-label">تحقيق هدف الإيرادات</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Coverage Section -->
+            <div class="market-coverage-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-pie"></i> تغطية الشركة للاحتياج في السوق</h2>
+                    <span class="coverage-value">72% من إجمالي الطلب</span>
+                </div>
+                <div class="coverage-content">
+                    <div class="coverage-chart">
+                        <canvas id="coverageChart"></canvas>
+                    </div>
+                    <div class="coverage-details">
+                        <div class="coverage-stats">
+                            <div class="coverage-stat">
+                                <div class="stat-value">72%</div>
+                                <div class="stat-label">نسبة التغطية الحالية</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>+8% عن الربع الماضي</span>
+                                </div>
+                            </div>
+                            <div class="coverage-stat">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">الهدف السنوي</div>
+                                <div class="stat-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: 84.7%"></div>
+                                    </div>
+                                    <span>84.7% من الهدف</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="products-analysis">
+                            <h4>تحليل تغطية المنتجات</h4>
+                            <div class="products-list">
+                                <div class="product-item">
+                                    <div class="product-info">
+                                        <span class="product-name">المنتج أ - معدات مكتبية</span>
+                                        <span class="product-coverage">88%</span>
+                                    </div>
+                                    <div class="coverage-bar">
+                                        <div class="coverage-fill high" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                                <div class="product-item">
+                                    <div class="product-info">
+                                        <span class="product-name">المنتج ب - مواد بناء</span>
+                                        <span class="product-coverage">76%</span>
+                                    </div>
+                                    <div class="coverage-bar">
+                                        <div class="coverage-fill medium" style="width: 76%"></div>
+                                    </div>
+                                </div>
+                                <div class="product-item">
+                                    <div class="product-info">
+                                        <span class="product-name">المنتج ج - أجهزة إلكترونية</span>
+                                        <span class="product-coverage">65%</span>
+                                    </div>
+                                    <div class="coverage-bar">
+                                        <div class="coverage-fill medium" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                                <div class="product-item">
+                                    <div class="product-info">
+                                        <span class="product-name">المنتج د - مواد غذائية</span>
+                                        <span class="product-coverage">92%</span>
+                                    </div>
+                                    <div class="coverage-bar">
+                                        <div class="coverage-fill high" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Annual Results Table (Hidden by default) -->
+            <div class="annual-results-section" id="annualResults" style="display: none;">
+                <div class="section-header">
+                    <h3><i class="fas fa-table"></i> النتائج المالية السنوية</h3>
+                    <span class="year-display" id="selectedYear">2023</span>
+                </div>
+                <div class="results-table-container">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>الشهر</th>
+                                <th>الإيرادات (د.ج)</th>
+                                <th>التكاليف (د.ج)</th>
+                                <th>صافي النتيجة (د.ج)</th>
+                                <th>معدل الربحية</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="annualResultsBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td><strong>المجموع السنوي</strong></td>
+                                <td id="totalAnnualRevenue">0 د.ج</td>
+                                <td id="totalCosts">0 د.ج</td>
+                                <td id="netResult">0 د.ج</td>
+                                <td id="profitRate">0%</td>
+                                <td id="yearStatus">-</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">إجمالي المبيعات</h3>
+                        <div class="card-icon sales">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalSales">0 د.ج</div>
+                    <div class="card-progress">
+                        <div class="progress-bar">
+                            <div class="progress" id="salesProgress"></div>
+                        </div>
+                        <span class="progress-text" id="salesProgressText">0% من الهدف</span>
+                    </div>
+                    <div class="card-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span id="salesChange">+0%</span> عن الفترة الماضية
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">إجمالي الإيرادات</h3>
+                        <div class="card-icon revenue">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalRevenue">0 د.ج</div>
+                    <div class="card-progress">
+                        <div class="progress-bar">
+                            <div class="progress" id="revenueProgress"></div>
+                        </div>
+                        <span class="progress-text" id="revenueProgressText">0% من الهدف</span>
+                    </div>
+                    <div class="card-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span id="revenueChange">+0%</span> عن الفترة الماضية
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">العملاء الجدد</h3>
+                        <div class="card-icon customers">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalCustomers">0</div>
+                    <div class="card-progress">
+                        <div class="progress-bar">
+                            <div class="progress" id="customersProgress"></div>
+                        </div>
+                        <span class="progress-text" id="customersProgressText">0% من الهدف</span>
+                    </div>
+                    <div class="card-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span id="customersChange">+0%</span> عن الفترة الماضية
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">الصفقات الناجحة</h3>
+                        <div class="card-icon successful-deals">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="successfulDeals">0</div>
+                    <div class="card-progress">
+                        <div class="progress-bar">
+                            <div class="progress" id="dealsProgress"></div>
+                        </div>
+                        <span class="progress-text" id="dealsProgressText">0% من الهدف</span>
+                    </div>
+                    <div class="card-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span id="dealsChange">+0%</span> عن الفترة الماضية
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Performance Indicators Section -->
+            <div class="performance-indicators">
+                <div class="section-header">
+                    <h3><i class="fas fa-chart-bar"></i> مؤشرات تقييم الأداء</h3>
+                </div>
+                <div class="indicators-grid">
+                    <div class="indicator-card">
+                        <div class="indicator-header">
+                            <h4>معدل نمو المبيعات</h4>
+                            <div class="indicator-value positive" id="salesGrowth">+0%</div>
+                        </div>
+                        <div class="indicator-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 75%"></div>
+                            </div>
+                            <span>75% من الهدف</span>
+                        </div>
+                    </div>
+                    
+                    <div class="indicator-card">
+                        <div class="indicator-header">
+                            <h4>معدل الاحتفاظ بالعملاء</h4>
+                            <div class="indicator-value positive" id="customerRetention">0%</div>
+                        </div>
+                        <div class="indicator-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 88%"></div>
+                            </div>
+                            <span>88% من الهدف</span>
+                        </div>
+                    </div>
+                    
+                    <div class="indicator-card">
+                        <div class="indicator-header">
+                            <h4>متوسط قيمة الطلب</h4>
+                            <div class="indicator-value positive" id="avgOrderValue">0 د.ج</div>
+                        </div>
+                        <div class="indicator-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 90%"></div>
+                            </div>
+                            <span>90% من الهدف</span>
+                        </div>
+                    </div>
+                    
+                    <div class="indicator-card">
+                        <div class="indicator-header">
+                            <h4>كفاءة فريق المبيعات</h4>
+                            <div class="indicator-value positive" id="teamEfficiency">0%</div>
+                        </div>
+                        <div class="indicator-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 82%"></div>
+                            </div>
+                            <span>82% من الهدف</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Goals and Performance Section -->
+            <div class="goals-section">
+                <div class="goals-overview">
+                    <h3>الأهداف الشهرية</h3>
+                    <div class="goals-grid">
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <h4>هدف المبيعات</h4>
+                                <span class="goal-amount" id="salesGoal">0 د.ج</span>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="circular-progress" data-value="75">
+                                    <span>75%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <h4>هدف العملاء الجدد</h4>
+                                <span class="goal-amount" id="customersGoal">0 عميل</span>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="circular-progress" data-value="60">
+                                    <span>60%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <div class="goal-info">
+                                <h4>هدف الصفقات الناجحة</h4>
+                                <span class="goal-amount" id="dealsGoal">0 صفقة</span>
+                            </div>
+                            <div class="goal-progress">
+                                <div class="circular-progress" data-value="85">
+                                    <span>85%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-performance-card">
+                    <h3>أداء فريق المبيعات</h3>
+                    <div class="team-members">
+                        <!-- Team members will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Comparison Table -->
+            <div class="performance-comparison">
+                <div class="section-header">
+                    <h3><i class="fas fa-table"></i> مقارنة الأداء - النتائج الفعلية vs المتوقعة</h3>
+                </div>
+                <div class="comparison-table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>المؤشر</th>
+                                <th>النتيجة الفعلية</th>
+                                <th>النتيجة المتوقعة</th>
+                                <th>الانحراف</th>
+                                <th>نسبة التحقيق</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="performanceComparisonBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="charts">
+                <div class="chart-container large">
+                    <div class="chart-header">
+                        <h3 class="chart-title">مبيعات الشهر الحالي (د.ج)</h3>
+                        <div class="chart-actions">
+                            <button class="chart-btn active" data-chart="sales">المبيعات</button>
+                            <button class="chart-btn" data-chart="revenue">الإيرادات</button>
+                        </div>
+                    </div>
+                    <div class="chart">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">توزيع المبيعات حسب المنطقة</h3>
+                    <div class="chart">
+                        <canvas id="regionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Charts -->
+            <div class="charts">
+                <div class="chart-container">
+                    <h3 class="chart-title">أفضل المنتجات مبيعاً</h3>
+                    <div class="chart">
+                        <canvas id="productsChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">اتجاهات المبيعات خلال السنة</h3>
+                    <div class="chart">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Orders and Top Customers -->
+            <div class="data-tables">
+                <div class="recent-orders">
+                    <div class="section-header">
+                        <h3>أحدث الطلبات</h3>
+                        <div class="section-actions">
+                            <button class="btn-filter">تصفية</button>
+                            <button class="btn-view-all">عرض الكل</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>العميل</th>
+                                    <th>التاريخ</th>
+                                    <th>المبلغ (د.ج)</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Orders will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="top-customers">
+                    <div class="section-header">
+                        <h3>أفضل العملاء</h3>
+                        <button class="btn-view-all">عرض الكل</button>
+                    </div>
+                    <div class="customers-list" id="topCustomersList">
+                        <!-- Top customers will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Performance Metrics -->
+            <div class="performance-metrics">
+                <div class="metric-card">
+                    <h4>معدل تحقيق الهدف</h4>
+                    <div class="progress-circle" data-value="78">
+                        <span>78%</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h4>رضا العملاء</h4>
+                    <div class="progress-circle" data-value="92">
+                        <span>92%</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h4>معدل النمو</h4>
+                    <div class="progress-circle" data-value="65">
+                        <span>65%</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h4>كفاءة الفريق</h4>
+                    <div class="progress-circle" data-value="85">
+                        <span>85%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Forecast Section -->
+            <div class="forecast-section">
+                <div class="forecast-card">
+                    <h3>التوقعات الشهرية</h3>
+                    <div class="forecast-content">
+                        <div class="forecast-item">
+                            <span class="forecast-label">المبيعات المتوقعة</span>
+                            <span class="forecast-value">1,450,000 د.ج</span>
+                            <div class="forecast-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+8% عن الشهر الماضي</span>
+                            </div>
+                        </div>
+                        <div class="forecast-item">
+                            <span class="forecast-label">الإيرادات المتوقعة</span>
+                            <span class="forecast-value">1,150,000 د.ج</span>
+                            <div class="forecast-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+6% عن الشهر الماضي</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h3>الإشعارات</h3>
+            <button class="close-panel" id="closeNotifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <!-- Notifications will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
